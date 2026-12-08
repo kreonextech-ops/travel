@@ -116,10 +116,6 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
                 <Calendar className="h-3.5 w-3.5 text-orange-600" />
                 Best: {pkg.bestSeason}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-3.5 py-1.5 text-orange-900">
-                <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-                {pkg.rating} ({pkg.reviews} reviews)
-              </span>
             </div>
 
             <p className="mt-6 text-base leading-relaxed text-[#2A3F34]">{pkg.description}</p>
@@ -161,11 +157,10 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
           <aside className="lg:col-span-4">
             <div className="sticky top-24 rounded-3xl border border-amber-300/80 bg-white p-6 shadow-lg">
               <p className="text-xs font-bold uppercase tracking-wider text-orange-700">
-                All-Inclusive Direct Tariff
+                Customize This Trail
               </p>
-              <p className="mt-1 text-3xl font-extrabold text-[#14231C]">
-                {pkg.price}{' '}
-                <span className="text-sm font-normal text-[#556B5E]">/ {pkg.priceUnit}</span>
+              <p className="mt-1 font-serif text-2xl font-bold text-[#14231C]">
+                Plan Your Stay &amp; Route
               </p>
 
               <div className="mt-5 border-t border-amber-100 pt-4">
@@ -204,7 +199,7 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
               </div>
 
               <p className="mt-4 text-center text-xs text-[#556B5E]">
-                Coordinated directly from our Siliguri &amp; Chopra basecamps.
+                Coordinated directly from our Siliguri office.
               </p>
             </div>
           </aside>

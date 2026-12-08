@@ -9,11 +9,11 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Destinations', href: '#destinations' },
   { label: 'Experiences', href: '#experiences' },
-  { label: 'Photo Gallery', href: '#gallery' },
-  { label: 'Basecamps', href: '#basecamps' },
-  { label: 'Stories', href: '#stories' },
+  { label: 'Destinations', href: '#destinations' },
+  { label: 'Gallery', href: '#gallery' },
+  { label: 'Our Office', href: '#offices' },
+  { label: 'Reviews', href: '#stories' },
 ];
 
 export function Navbar({ onPlanTripClick }: NavbarProps) {
@@ -21,21 +21,22 @@ export function Navbar({ onPlanTripClick }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-amber-200/70 bg-[#FFFBF4]/92 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <div className="relative mx-auto flex max-w-7xl items-center justify-center px-4 py-3 sm:px-6 lg:justify-between lg:px-8">
         {/* Brand Logo */}
-        <a href="#" className="flex items-center gap-3 group">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-amber-100 to-orange-100 p-1 shadow-sm ring-1 ring-amber-300/60 transition-transform group-hover:scale-105">
-            <img
-              src="/images/logo.png"
-              alt="Destination Packers Logo"
-              className="h-full w-full object-contain"
-            />
-          </div>
+        <a
+          href="#"
+          className="group flex flex-col items-center gap-1 text-center lg:flex-row lg:gap-3 lg:text-left"
+        >
+          <img
+            src="/images/logo.png"
+            alt="Destination Packers Logo"
+            className="h-11 w-11 object-contain transition-transform group-hover:scale-105 sm:h-12 sm:w-12"
+          />
           <div className="leading-tight">
-            <span className="font-serif text-xl font-bold tracking-tight text-[#14231C] sm:text-2xl">
+            <span className="font-serif text-lg font-bold tracking-tight text-[#14231C] sm:text-2xl">
               Destination <span className="text-orange-600">Packers</span>
             </span>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-800/80">
+            <p className="hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-800/80 lg:block">
               Eastern Himalayas &amp; Beyond
             </p>
           </div>
@@ -55,7 +56,7 @@ export function Navbar({ onPlanTripClick }: NavbarProps) {
         </nav>
 
         {/* Right Actions */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <a
             href={`tel:${COMPANY_INFO.phoneRaw}`}
             className="inline-flex items-center gap-2 rounded-full border border-amber-300/80 bg-amber-50/80 px-3.5 py-2 text-xs font-semibold text-[#14231C] transition-colors hover:border-orange-400 hover:bg-amber-100"
@@ -75,7 +76,7 @@ export function Navbar({ onPlanTripClick }: NavbarProps) {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="inline-flex items-center justify-center rounded-lg border border-amber-200 bg-amber-50 p-2 text-[#14231C] lg:hidden"
+          className="absolute right-4 inline-flex items-center justify-center rounded-lg border border-amber-200 bg-amber-50 p-2 text-[#14231C] sm:right-6 lg:hidden"
           aria-label="Toggle Menu"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

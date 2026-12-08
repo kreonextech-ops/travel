@@ -15,10 +15,6 @@ export interface TravelPackage {
   location: string;
   altitude: string;
   duration: string;
-  price: string;
-  priceUnit: string;
-  rating: string;
-  reviews: number;
   badge: string;
   heroImage: string;
   gallery: string[];
@@ -34,7 +30,7 @@ export interface GalleryPhoto {
   src: string;
   title: string;
   place: string;
-  category: 'All' | 'Mountain Views' | 'Homestays & Rooms' | 'Forest & River' | 'Glamping & Estates';
+  category: 'All' | 'Mountains' | 'Homestays' | 'Forest & River';
   caption: string;
 }
 
@@ -43,7 +39,6 @@ export interface TravelFormCategory {
   tag: string;
   title: string;
   description: string;
-  countText: string;
   image: string;
   filterStyle: TravelPackage['style'] | 'All';
 }
@@ -57,18 +52,12 @@ export const COMPANY_INFO = {
   phoneRaw: '919382731974',
   email: 'hello@destinationpackers.com',
   hours: 'Mon – Sun: 7:00 AM – 9:30 PM',
-  basecamps: [
+  offices: [
     {
-      name: 'Siliguri Ground Basecamp',
-      tag: 'Primary Coordination Hub',
+      name: 'Siliguri Office',
+      tag: 'Main Office',
       address: 'Shivmandir, Siliguri (Dist. Darjeeling), West Bengal',
-      details: '24/7 dispatch desk, Bagdogra (IXB) & NJP pickup coordination, Sandakphu 4x4 fleet.',
-    },
-    {
-      name: 'Chopra Operations Wing',
-      tag: 'Field Logistics & Supply',
-      address: 'Chopra (Dist. Uttar Dinajpur), West Bengal',
-      details: 'Route planning, regional transfers, and verified local village homestay network.',
+      details: 'Trip planning, homestay bookings, and Bagdogra / NJP pickup support.',
     },
   ],
   regionsCovered: [
@@ -87,7 +76,6 @@ export const TRAVEL_FORMS: TravelFormCategory[] = [
     tag: 'Slow Stays',
     title: 'Hidden Forest Homestays',
     description: 'Pine-clad hamlets, organic village kitchens, and warm Lepcha & Sherpa hospitality.',
-    countText: '40+ Verified Stays',
     image: '/images/places/place-18.jpg',
     filterStyle: 'Homestay',
   },
@@ -96,7 +84,6 @@ export const TRAVEL_FORMS: TravelFormCategory[] = [
     tag: 'High Altitude',
     title: 'Ridge Treks & Sandakphu',
     description: 'Sleeping Buddha vistas, rhododendron trails, and iconic Land Rover ridge rides.',
-    countText: '12 Ridge Routes',
     image: '/images/places/place-11.jpg',
     filterStyle: 'Trek',
   },
@@ -105,7 +92,6 @@ export const TRAVEL_FORMS: TravelFormCategory[] = [
     tag: 'Water & Forest',
     title: 'Serene River & Bamboo Trails',
     description: 'Crystal mountain streams, wooden suspension bridges, and forest-edge stone cottages.',
-    countText: '18 Offbeat Valleys',
     image: '/images/places/place-27.jpg',
     filterStyle: 'River & Forest',
   },
@@ -114,7 +100,6 @@ export const TRAVEL_FORMS: TravelFormCategory[] = [
     tag: 'Estates & Cabins',
     title: 'Tea Estates & Glamping Retreats',
     description: 'Panoramic glass suites, luxury hillside tents, and infinity-edge mountain views.',
-    countText: 'Direct Local Tariffs',
     image: '/images/places/place-23.jpg',
     filterStyle: 'Heritage & Glamping',
   },
@@ -129,10 +114,6 @@ export const TRAVEL_PACKAGES: TravelPackage[] = [
     location: 'Sittong, Kurseong Hills',
     altitude: '4,000 ft',
     duration: '2N / 3D',
-    price: '₹3,999',
-    priceUnit: 'per person',
-    rating: '4.9',
-    reviews: 148,
     badge: 'Winter Orange Season',
     heroImage: '/images/places/place-10.jpg',
     gallery: [
@@ -162,10 +143,6 @@ export const TRAVEL_PACKAGES: TravelPackage[] = [
     location: 'Chatakpur, Darjeeling',
     altitude: '7,887 ft',
     duration: '2N / 3D',
-    price: '₹4,999',
-    priceUnit: 'per person',
-    rating: '4.9',
-    reviews: 94,
     badge: 'Above The Clouds',
     heroImage: '/images/places/place-37.jpg',
     gallery: [
@@ -182,7 +159,7 @@ export const TRAVEL_PACKAGES: TravelPackage[] = [
       'Organic Home-Cooked Mountain Cuisine',
       'Zero Commercial Traffic & Pure Silence',
     ],
-    inclusions: ['Sanctuary Entry Permit', 'Full Board Meals', 'Dedicated 4x4 Transfer', 'Local Guide'],
+    inclusions: ['Sanctuary Entry Permit', 'Full Board Meals', 'Dedicated Cab Transfer', 'Local Guide'],
     bestSeason: 'Oct – May',
     style: 'Homestay',
   },
@@ -194,10 +171,6 @@ export const TRAVEL_PACKAGES: TravelPackage[] = [
     location: 'Singalila National Park',
     altitude: '11,930 ft',
     duration: '5N / 6D',
-    price: '₹9,800',
-    priceUnit: 'per person',
-    rating: '5.0',
-    reviews: 213,
     badge: 'Most Iconic Route',
     heroImage: '/images/places/place-11.jpg',
     gallery: [
@@ -207,14 +180,14 @@ export const TRAVEL_PACKAGES: TravelPackage[] = [
       '/images/places/place-13.jpg',
     ],
     description:
-      'Stand along the Indo-Nepal ridge facing four of the world’s five highest peaks—Everest, Kanchenjunga, Lhotse, and Makalu. Choose between a classic multi-day ridge trek or a vintage 4x4 Land Rover expedition.',
+      'Stand along the Indo-Nepal ridge facing four of the world’s five highest peaks—Everest, Kanchenjunga, Lhotse, and Makalu. Choose between a classic multi-day ridge trek or a scenic Land Rover ride.',
     highlights: [
       '180° Sleeping Buddha Panorama at Dawn',
       'Tumling, Kalipokhri & Bikheybhanjang Ridge',
       'Red Panda Habitat in Singalila Forest',
       'Cozy Tea-House & Mountain Lodge Stays',
     ],
-    inclusions: ['Singalila Permits', '4x4 Land Rover / Trek Support', 'All Meals & Hot Water', 'Experienced Local Guide'],
+    inclusions: ['Singalila Permits', 'Land Rover / Trek Support', 'All Meals & Hot Water', 'Experienced Local Guide'],
     bestSeason: 'Mar – May & Oct – Dec',
     style: 'Trek',
   },
@@ -226,10 +199,6 @@ export const TRAVEL_PACKAGES: TravelPackage[] = [
     location: 'Takdah & Tinchuley',
     altitude: '5,500 ft',
     duration: '3N / 4D',
-    price: '₹5,499',
-    priceUnit: 'per person',
-    rating: '4.8',
-    reviews: 126,
     badge: 'Tea & Pine Escape',
     heroImage: '/images/places/place-18.jpg',
     gallery: [
@@ -259,10 +228,6 @@ export const TRAVEL_PACKAGES: TravelPackage[] = [
     location: 'Kalimpong & Neora Valley',
     altitude: '6,200 ft',
     duration: '3N / 4D',
-    price: '₹6,200',
-    priceUnit: 'per person',
-    rating: '4.8',
-    reviews: 109,
     badge: 'River & Forest',
     heroImage: '/images/places/place-27.jpg',
     gallery: [
@@ -292,10 +257,6 @@ export const TRAVEL_PACKAGES: TravelPackage[] = [
     location: 'Upper Kalimpong Ridges',
     altitude: '6,000 ft',
     duration: '2N / 3D',
-    price: '₹4,250',
-    priceUnit: 'per person',
-    rating: '4.9',
-    reviews: 87,
     badge: 'Starlit Ridges',
     heroImage: '/images/places/place-20.jpg',
     gallery: [
@@ -324,10 +285,6 @@ export const TRAVEL_PACKAGES: TravelPackage[] = [
     location: 'Yuksom, Pelling & Barong',
     altitude: '5,840 – 13,000 ft',
     duration: '4N / 5D',
-    price: '₹8,500',
-    priceUnit: 'per person',
-    rating: '4.9',
-    reviews: 134,
     badge: 'Heritage & Monasteries',
     heroImage: '/images/places/place-34.jpg',
     gallery: [
@@ -357,10 +314,6 @@ export const TRAVEL_PACKAGES: TravelPackage[] = [
     location: 'Cherrapunji, Nongriat & Dawki',
     altitude: '4,869 ft',
     duration: '4N / 5D',
-    price: '₹12,900',
-    priceUnit: 'per person',
-    rating: '4.9',
-    reviews: 162,
     badge: 'Northeast Special',
     heroImage: '/images/places/place-23.jpg',
     gallery: [
@@ -390,15 +343,15 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/places/place-11.jpg',
     title: 'Mt. Kanchenjunga Dawn',
     place: 'Sandakphu & Darjeeling Ridge',
-    category: 'Mountain Views',
+    category: 'Mountains',
     caption: 'Crystal-clear morning panorama of the Kanchenjunga massif above forested ridges.',
   },
   {
     id: 'g-02',
-    src: '/images/places/place-02.jpg',
+    src: '/images/places/place-04.jpg',
     title: 'Sittong A-Frame Cottages',
     place: 'Sittong, North Bengal',
-    category: 'Homestays & Rooms',
+    category: 'Homestays',
     caption: 'Warm glowing cabins nestled beside Ahaldara, Jogighat, and Namthing Pokhri.',
   },
   {
@@ -406,7 +359,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/places/place-10.jpg',
     title: 'Golden Sunrise Tea',
     place: 'Kurseong & Sittong Hills',
-    category: 'Mountain Views',
+    category: 'Mountains',
     caption: 'First-flush Darjeeling tea served on the balcony as the sun rises over the valley.',
   },
   {
@@ -414,7 +367,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/places/place-37.jpg',
     title: 'Above the Sea of Clouds',
     place: 'Chatakpur Eco Village',
-    category: 'Mountain Views',
+    category: 'Mountains',
     caption: 'A misty morning sea of clouds drifting right beneath your hillside cottage balcony.',
   },
   {
@@ -430,7 +383,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/places/place-18.jpg',
     title: 'Panoramic Glass Bedroom',
     place: 'Takdah & Tinchuley',
-    category: 'Homestays & Rooms',
+    category: 'Homestays',
     caption: 'Wake up wrapped in warm blankets with 270-degree mountain views from bed.',
   },
   {
@@ -438,7 +391,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/places/place-23.jpg',
     title: 'Hilltop Infinity Pool',
     place: 'Meghalaya & Eastern Hills',
-    category: 'Glamping & Estates',
+    category: 'Homestays',
     caption: 'Unwind by the mountain-facing infinity pool with panoramic cloud-kissed ridges.',
   },
   {
@@ -446,7 +399,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/places/place-16.jpg',
     title: 'Prayer Flags & First Light',
     place: 'Lamahatta & Tinchuley',
-    category: 'Mountain Views',
+    category: 'Mountains',
     caption: 'Vibrant Tibetan prayer flags framing a golden Himalayan sunrise.',
   },
   {
@@ -462,7 +415,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/places/place-22.jpg',
     title: 'Boutique Glamping Tent',
     place: 'Offbeat Eco Camp',
-    category: 'Glamping & Estates',
+    category: 'Homestays',
     caption: 'Spacious canvas glamping suite with plush bedding and warm ambient lighting.',
   },
   {
@@ -470,7 +423,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/places/place-20.jpg',
     title: 'Fairy-Lit Night Terrace',
     place: 'Sillery Gaon, Kalimpong',
-    category: 'Homestays & Rooms',
+    category: 'Homestays',
     caption: 'Cozy wooden chairs, warm string lights, and twinkling valley lights after dusk.',
   },
   {
@@ -478,7 +431,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/places/place-30.jpg',
     title: 'Stone Hearth & Guitar Lounge',
     place: 'Kolakham Forest Stay',
-    category: 'Homestays & Rooms',
+    category: 'Homestays',
     caption: 'Gather around with acoustic music and warm mountain tea after a forest hike.',
   },
   {
@@ -494,7 +447,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/places/place-12.jpg',
     title: 'Twilight Ridge Overlook',
     place: 'Ahaldara & Darjeeling',
-    category: 'Mountain Views',
+    category: 'Mountains',
     caption: 'Watching golden sunset clouds drift across layered Himalayan foothills.',
   },
   {
@@ -502,7 +455,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/places/place-34.jpg',
     title: 'Heritage Mountain Suite',
     place: 'Yuksom & West Sikkim',
-    category: 'Homestays & Rooms',
+    category: 'Homestays',
     caption: 'Classic timber-floored suite with orange accents and wide valley windows.',
   },
   {
@@ -510,7 +463,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/places/place-17.jpg',
     title: 'Blue Sky Prayer Terrace',
     place: 'Takdah Ridge',
-    category: 'Glamping & Estates',
+    category: 'Homestays',
     caption: 'Al-fresco breakfast under fluttering prayer flags and crisp mountain skies.',
   },
   {
@@ -526,7 +479,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/places/place-15.jpg',
     title: 'Warm Pinewood Bedroom',
     place: 'Sillery Gaon',
-    category: 'Homestays & Rooms',
+    category: 'Homestays',
     caption: 'Sunlit pinewood interiors crafted by local village carpenters.',
   },
 ];
@@ -541,7 +494,7 @@ export const TRANSIT_ROUTES = [
 export const TESTIMONIALS = [
   {
     quote:
-      'The dawn over Sandakphu changed how I look at mountains. Sujoy’s team in Siliguri organized our Singalila permits and 4x4 Land Rover seamlessly.',
+      'The dawn over Sandakphu changed how I look at mountains. Sujoy’s team in Siliguri organized our Singalila permits and Land Rover ride seamlessly.',
     author: 'Sourav Sengupta',
     trip: 'Kolkata · Sandakphu Ridge Trail',
     date: 'Oct 2025',

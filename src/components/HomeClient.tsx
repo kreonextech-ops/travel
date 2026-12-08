@@ -28,7 +28,6 @@ import {
   GalleryPhoto,
   RegionKey,
   TESTIMONIALS,
-  TRANSIT_ROUTES,
   TRAVEL_FORMS,
   TRAVEL_PACKAGES,
   TravelPackage,
@@ -50,10 +49,9 @@ const REGION_TABS: RegionKey[] = [
 
 const GALLERY_TABS: GalleryPhoto['category'][] = [
   'All',
-  'Mountain Views',
-  'Homestays & Rooms',
+  'Mountains',
+  'Homestays',
   'Forest & River',
-  'Glamping & Estates',
 ];
 
 export function App() {
@@ -164,7 +162,7 @@ export function App() {
                 {form.description}
               </p>
               <div className="relative z-10 mt-4 flex items-center gap-1.5 text-xs font-bold text-amber-300">
-                {form.countText}
+                Explore
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </div>
             </button>
@@ -172,7 +170,56 @@ export function App() {
         </div>
       </section>
 
-      {/* 2. FEATURED OFFBEAT ESCAPES (WITH POP-UP DETAIL MODAL) */}
+      {/* FULL-WIDTH STARTING PRICE HIGHLIGHT SECTION */}
+      <section className="relative overflow-hidden bg-gradient-to-r from-amber-500 via-orange-500 to-orange-600 py-10 text-white shadow-inner sm:py-14">
+        <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-yellow-300/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 right-0 h-72 w-72 rounded-full bg-amber-900/20 blur-3xl" />
+
+        <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 text-center sm:px-6 lg:flex-row lg:px-8 lg:text-left">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#102019]/25 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-amber-100 backdrop-blur-sm">
+              <Sparkles className="h-3.5 w-3.5 text-yellow-300" />
+              Direct Village &amp; Homestay Rates
+            </span>
+            <h2 className="mt-3 font-serif text-3xl font-bold leading-tight text-white sm:text-5xl">
+              Packages Starting at{' '}
+              <span className="underline decoration-yellow-300 decoration-4 underline-offset-4">
+                ₹999
+              </span>{' '}
+              <span className="text-2xl font-medium text-amber-100 sm:text-3xl">
+                per person / day only
+              </span>
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-amber-50/95 sm:text-base">
+              Verified mountain homestays, wholesome home-cooked meals &amp; soulful offbeat
+              experiences across North Bengal, Darjeeling, Sikkim, Kalimpong &amp; Meghalaya.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <button
+              onClick={scrollToInquiry}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#102019] px-7 py-3.5 text-sm font-bold text-amber-300 shadow-xl transition hover:bg-[#193227] active:scale-95"
+            >
+              Book at ₹999/day
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <a
+              href={`https://wa.me/${COMPANY_INFO.phoneRaw}?text=${encodeURIComponent(
+                'Hi Destination Packers! I want to know more about packages starting at ₹999 per person/day.'
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-white/80 bg-white/15 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-orange-600"
+            >
+              <MessageCircle className="h-4 w-4" />
+              WhatsApp Enquiry
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. DESTINATIONS & HIDDEN TRAILS (EDITORIAL CARDS, NO PRICING CLUTTER) */}
       <section
         id="destinations"
         ref={destinationsRef}
@@ -182,14 +229,13 @@ export function App() {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-orange-600">
-                Handcrafted Itineraries
+                Where We Take You
               </span>
               <h2 className="mt-2 font-serif text-3xl font-semibold text-[#14231C] sm:text-5xl">
-                Featured Offbeat Escapes
+                Destinations &amp; Hidden Trails
               </h2>
               <p className="mt-2 max-w-xl text-sm text-[#3F5347]">
-                Click any destination card to pop open full photo galleries, route highlights, and
-                transparent direct tariffs.
+                Select a destination to pop open photos, highlights, and seasonal details.
               </p>
             </div>
 
@@ -250,91 +296,43 @@ export function App() {
               </button>
             </div>
           ) : (
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {filteredPackages.map((pkg) => (
                 <article
                   key={pkg.id}
                   onClick={() => setActivePackage(pkg)}
                   className="pop-card group flex cursor-pointer flex-col overflow-hidden rounded-3xl border border-amber-200/80 bg-white shadow-sm"
                 >
-                  {/* Image */}
-                  <div className="relative h-60 overflow-hidden bg-stone-200">
+                  {/* Clean Photo */}
+                  <div className="relative h-52 overflow-hidden bg-stone-200">
                     <img
                       src={pkg.heroImage}
                       alt={pkg.title}
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-108"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-
-                    {/* Top Badges */}
-                    <div className="absolute left-4 right-4 top-4 flex items-center justify-between gap-2">
-                      <span className="rounded-full bg-[#102019]/85 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-300 backdrop-blur-sm">
-                        {pkg.region}
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-bold text-[#14231C] shadow">
-                        <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-                        {pkg.rating}
-                      </span>
-                    </div>
-
-                    {/* Bottom Meta on Image */}
-                    <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-xs font-semibold text-white">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Mountain className="h-3.5 w-3.5 text-amber-300" />
-                        {pkg.altitude}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-600/90 px-2.5 py-0.5 text-[11px]">
-                        <Clock className="h-3 w-3" />
-                        {pkg.duration}
-                      </span>
-                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                    <span className="absolute left-3.5 top-3.5 rounded-full bg-[#102019]/85 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-300 backdrop-blur-sm">
+                      {pkg.region}
+                    </span>
+                    <span className="absolute bottom-3 left-3.5 inline-flex items-center gap-1 text-xs font-medium text-white/95">
+                      <MapPin className="h-3.5 w-3.5 text-amber-300" />
+                      {pkg.location}
+                    </span>
                   </div>
 
-                  {/* Card Content */}
+                  {/* Clean Card Body */}
                   <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-orange-600">
-                        {pkg.badge}
-                      </span>
-                      <span className="text-[11px] font-medium text-[#556B5E]">
-                        {pkg.bestSeason}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-1.5 font-serif text-2xl font-bold leading-snug text-[#14231C] group-hover:text-orange-600 transition-colors">
+                    <h3 className="font-serif text-xl font-bold leading-snug text-[#14231C] transition-colors group-hover:text-orange-600">
                       {pkg.title}
                     </h3>
-                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#3F5347]">
-                      {pkg.subtitle}. {pkg.description}
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#3F5347]">
+                      {pkg.subtitle}
                     </p>
 
-                    {/* Inclusion Pills */}
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {pkg.inclusions.slice(0, 3).map((inc) => (
-                        <span
-                          key={inc}
-                          className="rounded-md bg-amber-50 px-2 py-1 text-[11px] font-medium text-amber-900 border border-amber-200/70"
-                        >
-                          {inc}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Footer */}
-                    <div className="mt-auto flex items-center justify-between border-t border-amber-100 pt-4 mt-5">
-                      <div>
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-[#556B5E]">
-                          All-Inclusive Direct
-                        </p>
-                        <p className="text-lg font-extrabold text-[#14231C]">
-                          {pkg.price}{' '}
-                          <span className="text-xs font-normal text-[#556B5E]">
-                            / {pkg.priceUnit}
-                          </span>
-                        </p>
-                      </div>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition group-hover:shadow-md">
-                        View &amp; Pop Up
+                    <div className="mt-auto flex items-center justify-between pt-4 text-xs font-bold text-orange-600">
+                      <span>{pkg.bestSeason}</span>
+                      <span className="inline-flex items-center gap-1 transition-transform group-hover:translate-x-1">
+                        Explore
                         <ArrowRight className="h-3.5 w-3.5" />
                       </span>
                     </div>
@@ -385,121 +383,127 @@ export function App() {
             <button
               key={photo.id}
               onClick={() => setLightboxIndex(idx)}
-              className="pop-card group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-2xl border border-amber-200/70 bg-stone-200 text-left"
+              aria-label={`View ${photo.title}`}
+              className="pop-card group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-2xl border border-amber-200/70 bg-stone-200"
             >
               <img
                 src={photo.src}
                 alt={photo.title}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-108"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-80 transition-opacity group-hover:opacity-95" />
-              <div className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-amber-300 opacity-0 backdrop-blur-sm transition-all group-hover:opacity-100">
+              <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/20" />
+              <div className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-amber-300 opacity-0 backdrop-blur-sm transition-all group-hover:opacity-100">
                 <Expand className="h-4 w-4" />
-              </div>
-              <div className="absolute bottom-3 left-3 right-3">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
-                  {photo.place}
-                </p>
-                <p className="font-serif text-base font-bold text-white sm:text-lg">
-                  {photo.title}
-                </p>
               </div>
             </button>
           ))}
         </div>
       </section>
 
-      {/* 4. GROUND BASECAMPS & PRIVATE 4x4 FLEET */}
+      {/* 4. OUR OFFICES IN NORTH BENGAL */}
       <section
-        id="basecamps"
+        id="offices"
         className="bg-[#102019] py-16 text-white sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
               <span className="inline-block rounded-full border border-amber-400/40 bg-amber-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300">
-                Physical Operations · Siliguri &amp; Chopra
+                Local Team · Siliguri
               </span>
               <h2 className="mt-4 font-serif text-3xl font-semibold text-white sm:text-5xl">
-                We Live At The Gateways of North Bengal.
+                Our Office in Siliguri
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-stone-300 sm:text-base">
-                Unlike distant metro call-center aggregators, our team operates directly from
-                Shivmandir (Siliguri) and Chopra (Uttar Dinajpur). We inspect every homestay
-                in person, coordinate Bagdogra/NJP pickups, and run our own 4x4 ridge fleet.
+                Our team works directly from Shivmandir, Siliguri. We personally check every
+                homestay and look after your entire journey from arrival to return.
               </p>
 
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {COMPANY_INFO.basecamps.map((camp) => (
+              <div className="mt-8">
+                {COMPANY_INFO.offices.map((office) => (
                   <div
-                    key={camp.name}
+                    key={office.name}
                     className="rounded-2xl border border-amber-400/25 bg-white/5 p-5 backdrop-blur-sm"
                   >
                     <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
-                      {camp.tag}
+                      {office.tag}
                     </span>
                     <h3 className="mt-1 font-serif text-xl font-bold text-white">
-                      {camp.name}
+                      {office.name}
                     </h3>
                     <p className="mt-2 flex items-start gap-2 text-xs text-amber-100/90">
                       <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-400" />
-                      {camp.address}
+                      {office.address}
                     </p>
                     <p className="mt-2 text-xs leading-relaxed text-stone-300">
-                      {camp.details}
+                      {office.details}
                     </p>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Right: Transit Hub & 4x4 Fleet */}
+            {/* Right: Simple 4-Step Trip Planning Card */}
             <div className="lg:col-span-6">
               <div className="rounded-3xl border border-amber-400/25 bg-[#162C22] p-6 sm:p-8">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
-                      Private 4x4 Fleet &amp; Transfers
-                    </span>
-                    <h3 className="mt-1 font-serif text-2xl font-bold text-white">
-                      Seamless Transit from IXB &amp; NJP
-                    </h3>
-                  </div>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white">
-                    <Truck className="h-5 w-5" />
-                  </div>
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                    Personal Trip Planning
+                  </span>
+                  <h3 className="mt-1 font-serif text-2xl font-bold text-white sm:text-3xl">
+                    How We Plan Your Trip
+                  </h3>
                 </div>
 
                 <div className="mt-6 space-y-3">
-                  {TRANSIT_ROUTES.map((route) => (
+                  {[
+                    {
+                      step: '01',
+                      title: 'Share Your Dates & Places',
+                      desc: 'Tell us when you are travelling and which hills or villages you want to see.',
+                    },
+                    {
+                      step: '02',
+                      title: 'Verified Village Homestays',
+                      desc: 'We match you with clean, welcoming family-run stays with great mountain views.',
+                    },
+                    {
+                      step: '03',
+                      title: 'Comfortable Local Travel',
+                      desc: 'Easy pickups from Bagdogra Airport or NJP Station with experienced local drivers.',
+                    },
+                    {
+                      step: '04',
+                      title: 'Direct Support Throughout',
+                      desc: 'Our Siliguri team stays just one phone call away during your whole trip.',
+                    },
+                  ].map((item) => (
                     <div
-                      key={route.to}
-                      className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/25 px-4 py-3.5"
+                      key={item.step}
+                      className="flex items-start gap-4 rounded-2xl border border-white/10 bg-black/25 px-4 py-3.5"
                     >
-                      <div>
-                        <p className="text-sm font-bold text-white">
-                          {route.from} <span className="text-amber-400">→</span> {route.to}
-                        </p>
-                        <p className="mt-0.5 text-xs text-stone-300">{route.via}</p>
-                      </div>
-                      <span className="shrink-0 rounded-full bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-300">
-                        {route.time}
+                      <span className="mt-0.5 shrink-0 rounded-full bg-amber-500/20 px-2.5 py-1 text-xs font-bold text-amber-300">
+                        {item.step}
                       </span>
+                      <div>
+                        <p className="text-sm font-bold text-white">{item.title}</p>
+                        <p className="mt-0.5 text-xs text-stone-300">{item.desc}</p>
+                      </div>
                     </div>
                   ))}
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
                   <p className="text-xs text-stone-300">
-                    Bolero, Scorpio &amp; Vintage Land Rovers with veteran hill drivers.
+                    Talk directly with {COMPANY_INFO.owner} for custom dates.
                   </p>
                   <a
                     href={`tel:${COMPANY_INFO.phoneRaw}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-2 text-xs font-bold text-white hover:from-amber-600 hover:to-orange-700"
+                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-5 py-2.5 text-xs font-bold text-white hover:from-amber-600 hover:to-orange-700"
                   >
                     <Phone className="h-3.5 w-3.5" />
-                    Book Cab / Transfer
+                    Call {COMPANY_INFO.phoneDisplay}
                   </a>
                 </div>
               </div>
@@ -524,7 +528,7 @@ export function App() {
             {
               icon: Compass,
               title: 'Born in the Foothills',
-              desc: 'Local ground team based in Siliguri & Chopra who know every ridge, permit desk, and shortcut.',
+              desc: 'Local team based in Siliguri who know every ridge, permit desk, and shortcut.',
             },
             {
               icon: Sparkles,
@@ -616,8 +620,8 @@ export function App() {
                 Ready for Starlit Ridges &amp; Fireplace Nights?
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-stone-300 sm:text-base">
-                Talk directly with our Siliguri &amp; Chopra planners. We suggest seasonal offbeat
-                routes, arrange 4x4 pickups from Bagdogra/NJP, and lock verified family cottages
+                Talk directly with our Siliguri planners. We suggest seasonal offbeat
+                routes, arrange station or airport pickups, and lock verified family cottages
                 within minutes.
               </p>
 
@@ -812,18 +816,18 @@ export function App() {
               </p>
             </div>
 
-            {/* Ground Basecamps */}
+            {/* Our Office */}
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-orange-700">
-                Ground Basecamps
+                Our Office
               </h4>
               <ul className="mt-3 space-y-3 text-xs text-[#3F5347]">
-                {COMPANY_INFO.basecamps.map((camp) => (
-                  <li key={camp.name} className="flex items-start gap-2">
+                {COMPANY_INFO.offices.map((office) => (
+                  <li key={office.name} className="flex items-start gap-2">
                     <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-600" />
                     <div>
-                      <p className="font-bold text-[#14231C]">{camp.name}</p>
-                      <p>{camp.address}</p>
+                      <p className="font-bold text-[#14231C]">{office.name}</p>
+                      <p>{office.address}</p>
                     </div>
                   </li>
                 ))}
@@ -890,18 +894,23 @@ export function App() {
         </div>
       </footer>
 
-      {/* Floating WhatsApp Quick Button */}
+      {/* Floating WhatsApp Icon Button */}
       <a
         href={`https://wa.me/${COMPANY_INFO.phoneRaw}?text=${encodeURIComponent(
           'Hi Destination Packers! I would like to plan an offbeat trip.'
         )}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-4 py-3 text-xs font-bold text-white shadow-xl shadow-orange-600/30 transition hover:scale-105"
+        className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-black/25 transition-transform hover:scale-110 active:scale-95"
         aria-label="Chat on WhatsApp"
       >
-        <MessageCircle className="h-4 w-4" />
-        <span className="hidden sm:inline">WhatsApp Us</span>
+        <svg
+          viewBox="0 0 32 32"
+          className="h-7 w-7 fill-current"
+          aria-hidden="true"
+        >
+          <path d="M16.04 2.67c-7.37 0-13.36 5.99-13.36 13.36 0 2.35.61 4.65 1.78 6.68L2.58 29.5l6.97-1.83a13.31 13.31 0 0 0 6.49 1.69h.01c7.36 0 13.35-5.99 13.35-13.36 0-3.57-1.39-6.92-3.91-9.44a13.28 13.28 0 0 0-9.45-3.89Zm7.77 18.97c-.33.93-1.91 1.78-2.64 1.89-.68.1-1.54.14-2.49-.16-.58-.18-1.32-.43-2.27-.84-4-1.73-6.61-5.78-6.81-6.05-.2-.27-1.62-2.16-1.62-4.12 0-1.96 1.03-2.92 1.39-3.32.36-.4.79-.5 1.06-.5.26 0 .53 0 .76.01.24.01.57-.09.89.68.33.79 1.12 2.74 1.22 2.94.1.2.17.43.03.7-.13.27-.2.43-.4.66-.2.23-.42.52-.6.7-.2.2-.41.41-.18.81.23.4 1.03 1.7 2.21 2.75 1.52 1.35 2.8 1.77 3.2 1.97.4.2.63.17.86-.1.23-.27.99-1.16 1.26-1.55.26-.4.53-.33.89-.2.36.13 2.31 1.09 2.71 1.29.4.2.66.3.76.46.1.17.1.96-.23 1.89Z" />
+        </svg>
       </a>
 
       {/* Interactive Pop-up Modals */}

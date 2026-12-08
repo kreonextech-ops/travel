@@ -75,12 +75,6 @@ export function PackageModal({ pkg, onClose }: PackageModalProps) {
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold sm:text-4xl">{pkg.title}</h2>
             </div>
-            <div className="rounded-xl bg-black/55 px-3.5 py-2 backdrop-blur-md">
-              <p className="text-[11px] uppercase tracking-wider text-amber-300">Direct Tariff</p>
-              <p className="text-xl font-bold text-white">
-                {pkg.price} <span className="text-xs font-normal text-stone-300">/ {pkg.priceUnit}</span>
-              </p>
-            </div>
           </div>
         </div>
 
@@ -123,10 +117,6 @@ export function PackageModal({ pkg, onClose }: PackageModalProps) {
               <Calendar className="h-3.5 w-3.5 text-orange-600" />
               Best: {pkg.bestSeason}
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-3 py-1.5 text-orange-900">
-              <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-              {pkg.rating} ({pkg.reviews} reviews)
-            </span>
           </div>
 
           <p className="mt-5 text-sm leading-relaxed text-[#2A3F34] sm:text-base">
@@ -165,8 +155,8 @@ export function PackageModal({ pkg, onClose }: PackageModalProps) {
                 ))}
               </div>
               <p className="mt-4 text-xs leading-relaxed text-amber-900/80">
-                All trips are 100% customizable from Bagdogra (IXB), NJP Railway Station, or
-                Siliguri with our private 4x4 fleet.
+                All trips are 100% customizable from Bagdogra Airport, NJP Railway Station, or
+                Siliguri with comfortable private cabs.
               </p>
             </div>
           </div>
