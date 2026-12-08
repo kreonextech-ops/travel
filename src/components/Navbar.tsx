@@ -21,8 +21,8 @@ export function Navbar({ onPlanTripClick }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-amber-200/70 bg-[#FFFBF4]/92 backdrop-blur-md">
-      <div className="relative mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        {/* Brand Logo (left) & Name (centered on mobile, beside logo on desktop) */}
+      <div className="relative mx-auto flex max-w-7xl items-center justify-center px-4 py-3 sm:px-6 lg:justify-between lg:px-8">
+        {/* Brand Logo & Name side-by-side (centered on mobile, left on desktop) */}
         <a
           href="#"
           className="group flex items-center gap-2.5 sm:gap-3"
@@ -32,7 +32,7 @@ export function Navbar({ onPlanTripClick }: NavbarProps) {
             alt="Destination Packers Logo"
             className="h-10 w-10 object-contain transition-transform group-hover:scale-105 sm:h-12 sm:w-12"
           />
-          <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 text-center leading-tight lg:pointer-events-auto lg:static lg:translate-x-0 lg:text-left">
+          <div className="leading-tight">
             <span className="whitespace-nowrap font-serif text-lg font-bold tracking-tight text-[#14231C] sm:text-2xl">
               Destination <span className="text-orange-600">Packers</span>
             </span>
@@ -76,7 +76,7 @@ export function Navbar({ onPlanTripClick }: NavbarProps) {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="inline-flex items-center justify-center rounded-lg border border-amber-200 bg-amber-50 p-2 text-[#14231C] lg:hidden"
+          className="absolute right-4 inline-flex items-center justify-center rounded-lg border border-amber-200 bg-amber-50 p-2 text-[#14231C] sm:right-6 lg:hidden"
           aria-label="Toggle Menu"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
