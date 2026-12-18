@@ -25,7 +25,7 @@ import {
 import {
   COMPANY_INFO,
   GALLERY_PHOTOS,
-  GalleryPhoto,
+  PlaceKey,
   RegionKey,
   TESTIMONIALS,
   TRAVEL_FORMS,
@@ -39,19 +39,21 @@ import { LightboxModal } from './LightboxModal';
 
 const REGION_TABS: RegionKey[] = [
   'All Regions',
-  'North Bengal',
   'Darjeeling',
   'Kalimpong',
-  'Sikkim',
   'Sandakphu',
+  'Sikkim',
   'Meghalaya',
 ];
 
-const GALLERY_TABS: GalleryPhoto['category'][] = [
-  'All',
-  'Mountains',
-  'Homestays',
-  'Forest & River',
+const GALLERY_PLACE_TABS: PlaceKey[] = [
+  'All Places',
+  'Sittong',
+  'Bijanbari',
+  'Darjeeling Retreat',
+  'Majua',
+  'Pabong Valley',
+  'Sukhiapokhri',
 ];
 
 export function App() {
@@ -59,13 +61,13 @@ export function App() {
   const [selectedStyle, setSelectedStyle] = useState<TravelPackage['style'] | 'All'>('All');
   const [activePackage, setActivePackage] = useState<TravelPackage | null>(null);
 
-  const [galleryCategory, setGalleryCategory] = useState<GalleryPhoto['category']>('All');
+  const [galleryPlace, setGalleryPlace] = useState<PlaceKey>('All Places');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   // Custom Inquiry Form State
   const [formName, setFormName] = useState('');
   const [formPhone, setFormPhone] = useState('');
-  const [formRegion, setFormRegion] = useState('North Bengal & Darjeeling');
+  const [formRegion, setFormRegion] = useState('Darjeeling & Sittong');
   const [formMonth, setFormMonth] = useState('October – December');
   const [formNotes, setFormNotes] = useState('');
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -82,9 +84,23 @@ export function App() {
   }, [selectedRegion, selectedStyle]);
 
   const filteredGallery = useMemo(() => {
-    if (galleryCategory === 'All') return GALLERY_PHOTOS;
-    return GALLERY_PHOTOS.filter((p) => p.category === galleryCategory);
-  }, [galleryCategory]);
+    if (galleryPlace === 'All Places') return GALLERY_PHOTOS;
+    return GALLERY_PHOTOS.filter((p) => p.placeKey === galleryPlace);
+  }, [galleryPlace]);
+
+  const groupedGallery = useMemo(() => {
+    const placeOrder = GALLERY_PLACE_TABS.filter(
+      (p): p is Exclude<PlaceKey, 'All Places'> => p !== 'All Places'
+    );
+    const activePlaces =
+      galleryPlace === 'All Places' ? placeOrder : [galleryPlace];
+    return activePlaces
+      .map((placeName) => ({
+        placeName,
+        photos: filteredGallery.filter((p) => p.placeKey === placeName),
+      }))
+      .filter((group) => group.photos.length > 0);
+  }, [filteredGallery, galleryPlace]);
 
   const handleHeroSearch = (region: RegionKey, style: TravelPackage['style'] | 'All') => {
     setSelectedRegion(region);
@@ -192,7 +208,7 @@ export function App() {
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-amber-50/95 sm:text-base">
               Verified mountain homestays, wholesome home-cooked meals &amp; soulful offbeat
-              experiences across North Bengal, Darjeeling, Sikkim, Kalimpong &amp; Meghalaya.
+              experiences across Darjeeling, Kalimpong, Sandakphu, Sikkim &amp; Meghalaya.
             </p>
           </div>
 
@@ -283,7 +299,7 @@ export function App() {
                 No exact match for that filter combination
               </p>
               <p className="mt-2 text-sm text-[#3F5347]">
-                We can custom-craft any route across North Bengal, Sikkim, or Meghalaya!
+                We can custom-craft any route across Darjeeling, Kalimpong, Sandakphu, Sikkim, or Meghalaya!
               </p>
               <button
                 onClick={() => {
@@ -362,46 +378,69 @@ export function App() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {GALLERY_TABS.map((cat) => (
+            {GALLERY_PLACE_TABS.map((place) => (
               <button
-                key={cat}
-                onClick={() => setGalleryCategory(cat)}
+                key={place}
+                onClick={() => setGalleryPlace(place)}
                 className={`cursor-pointer rounded-full px-4 py-2 text-xs font-bold transition ${
-                  galleryCategory === cat
+                  galleryPlace === place
                     ? 'bg-[#14231C] text-amber-300 shadow'
                     : 'border border-amber-200 bg-white text-[#14231C] hover:bg-amber-50'
                 }`}
               >
-                {cat}
+                {place}
               </button>
             ))}
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {filteredGallery.map((photo, idx) => (
-            <button
-              key={photo.id}
-              onClick={() => setLightboxIndex(idx)}
-              aria-label={`View ${photo.title}`}
-              className="pop-card group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-2xl border border-amber-200/70 bg-stone-200"
-            >
-              <img
-                src={photo.src}
-                alt={photo.title}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-108"
-              />
-              <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/20" />
-              <div className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-amber-300 opacity-0 backdrop-blur-sm transition-all group-hover:opacity-100">
-                <Expand className="h-4 w-4" />
+        <div className="mt-10 space-y-12">
+          {groupedGallery.map((group) => (
+            <div key={group.placeName}>
+              <div className="mb-4 flex items-center justify-between border-b border-amber-200/70 pb-2.5">
+                <h3 className="flex items-center gap-2 font-serif text-2xl font-semibold text-[#14231C]">
+                  <MapPin className="h-5 w-5 text-orange-600" />
+                  {group.placeName}
+                </h3>
+                <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-orange-700">
+                  {group.photos.length} Photos
+                </span>
               </div>
-            </button>
+
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                {group.photos.map((photo) => {
+                  const flatIndex = filteredGallery.findIndex((p) => p.id === photo.id);
+                  return (
+                    <button
+                      key={photo.id}
+                      onClick={() => setLightboxIndex(flatIndex)}
+                      aria-label={`View ${photo.title}`}
+                      className="pop-card group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-2xl border border-amber-200/70 bg-stone-200 text-left"
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-108"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent transition-colors group-hover:from-black/80" />
+                      <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-[#102019]/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-300 backdrop-blur-sm">
+                        <MapPin className="h-3 w-3" />
+                        {photo.placeKey}
+                      </span>
+                      <div className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-amber-300 opacity-0 backdrop-blur-sm transition-all group-hover:opacity-100">
+                        <Expand className="h-4 w-4" />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* 4. OUR OFFICES IN NORTH BENGAL */}
+      {/* 4. OUR SILIGURI OFFICE */}
       <section
         id="offices"
         className="bg-[#102019] py-16 text-white sm:py-20"
@@ -736,7 +775,7 @@ export function App() {
                           onChange={(e) => setFormRegion(e.target.value)}
                           className="mt-1 w-full rounded-xl border border-amber-200 bg-white px-3.5 py-2.5 text-sm focus:border-orange-500 focus:outline-none"
                         >
-                          <option>North Bengal &amp; Darjeeling</option>
+                          <option>Darjeeling &amp; Sittong</option>
                           <option>Sittong &amp; Chatakpur</option>
                           <option>Sandakphu &amp; Phalut</option>
                           <option>Kalimpong (Rishikhola / Sillery)</option>

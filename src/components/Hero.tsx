@@ -10,11 +10,10 @@ interface HeroProps {
 
 const REGIONS: RegionKey[] = [
   'All Regions',
-  'North Bengal',
   'Darjeeling',
   'Kalimpong',
-  'Sikkim',
   'Sandakphu',
+  'Sikkim',
   'Meghalaya',
 ];
 
@@ -51,13 +50,13 @@ export function Hero({ onSearch }: HeroProps) {
 
         <div className="relative mx-auto w-full max-w-7xl px-4 pb-10 pt-24 sm:px-6 sm:pb-14 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-300 sm:text-xs">
-              North Bengal · Darjeeling · Sikkim · Meghalaya
+            <p className="inline-flex items-center rounded-full border border-amber-300/60 bg-amber-400/20 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-yellow-200 shadow-lg shadow-amber-500/20 backdrop-blur-sm sm:text-xs">
+              Darjeeling · Kalimpong · Sandakphu · Sikkim · Meghalaya
             </p>
 
-            <h1 className="mt-2 font-serif text-3xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-3 font-serif text-3xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Explore The{' '}
-              <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400">
+              <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-amber-300 to-orange-400 drop-shadow-[0_2px_12px_rgba(251,191,36,0.45)]">
                 Unmapped
               </span>{' '}
               Himalayas.
@@ -70,7 +69,7 @@ export function Hero({ onSearch }: HeroProps) {
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href="#destinations"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-orange-600/30 transition hover:from-amber-600 hover:to-orange-700 sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 via-red-500 to-amber-500 px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-xl shadow-red-600/45 ring-2 ring-amber-300/60 transition hover:from-orange-600 hover:via-red-600 hover:to-amber-600 sm:text-sm"
               >
                 Explore Destinations
                 <ArrowRight className="h-4 w-4" />

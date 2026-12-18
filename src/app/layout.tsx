@@ -17,7 +17,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Destination Packers — Hidden Offbeats of North Bengal, Darjeeling, Sikkim & Meghalaya',
+    default: 'Destination Packers — Hidden Offbeats of Darjeeling, Kalimpong, Sandakphu, Sikkim & Meghalaya',
     template: '%s | Destination Packers',
   },
   description:
