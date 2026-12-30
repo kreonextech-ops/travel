@@ -66,9 +66,18 @@ export function Hero({ onSearch }: HeroProps) {
               Himalayas.
             </h1>
 
-            <p className="mt-3 max-w-lg text-sm font-medium text-white/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)] sm:text-base">
-              Verified village homestays, ridge treks &amp; soulful mountain journeys.
-            </p>
+            <div className="relative mt-3 w-fit max-w-lg">
+              <div
+                className="pointer-events-none absolute -inset-x-3 -inset-y-1.5 backdrop-blur-[3px]"
+                style={{
+                  maskImage: 'radial-gradient(ellipse at center, black 55%, transparent 95%)',
+                  WebkitMaskImage: 'radial-gradient(ellipse at center, black 55%, transparent 95%)',
+                }}
+              />
+              <p className="relative text-sm font-medium text-white/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)] sm:text-base">
+                Verified village homestays, ridge treks &amp; soulful mountain journeys.
+              </p>
+            </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
