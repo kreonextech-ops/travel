@@ -93,7 +93,7 @@ export function Hero({ onSearch }: HeroProps) {
       </section>
 
       {/* Trip Finder Bar Below Hero Section */}
-      <div className="border-b border-amber-200/70 bg-[#FEF6E6] py-5 sm:py-6">
+      <div className="border-b border-amber-200/70 bg-[#FFFBF4] py-5 sm:py-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <form
             onSubmit={handleSubmit}
