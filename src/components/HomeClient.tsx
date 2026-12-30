@@ -33,7 +33,7 @@ import {
   TravelPackage,
 } from '../data/travelData';
 import { Navbar } from './Navbar';
-import { Hero } from './Hero';
+import { Hero, HeroStyleOption } from './Hero';
 import { PackageModal } from './PackageModal';
 import { LightboxModal } from './LightboxModal';
 
@@ -51,6 +51,7 @@ const GALLERY_PLACE_TABS: PlaceKey[] = [
   'All Places',
   'Sandakphu',
   'Majua',
+  'Bijanbari',
   'Sukhiapokhri',
   'Sittong',
   'Jogighat',
@@ -112,7 +113,14 @@ export function App() {
       .filter((group) => group.photos.length > 0);
   }, [filteredGallery, galleryPlace]);
 
-  const handleHeroSearch = (region: RegionKey, style: TravelPackage['style'] | 'All') => {
+  const handleHeroSearch = (region: RegionKey, style: HeroStyleOption) => {
+    if (style === 'Customize Trip') {
+      if (region !== 'All Regions') {
+        setFormRegion(region);
+      }
+      inquiryRef.current?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
     setSelectedRegion(region);
     setSelectedStyle(style);
     destinationsRef.current?.scrollIntoView({ behavior: 'smooth' });

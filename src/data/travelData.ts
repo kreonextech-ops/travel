@@ -19,6 +19,7 @@ export type PlaceKey =
   | 'Pabong Valley'
   | 'Sandakphu'
   | 'Majua'
+  | 'Bijanbari'
   | 'Sukhiapokhri'
   | 'Gangtok'
   | 'Gorumara (Dooars)'
@@ -169,6 +170,27 @@ export const TRAVEL_PACKAGES: TravelPackage[] = [
     style: 'Trek',
   },
   {
+    id: 'bijanbari-offbeat',
+    title: 'Bijanbari — Hidden River Valley',
+    subtitle: 'Quiet Himalayan village stays, streams & offbeat Darjeeling charm',
+    region: 'Darjeeling',
+    location: 'Bijanbari, Darjeeling Offbeat',
+    badge: 'Hidden Valley',
+    heroImage: '/images/places/bijanbari/01.jpeg',
+    gallery: makeGalleryList('bijanbari', 5),
+    description:
+      'Tucked in a lush river valley below Darjeeling, Bijanbari offers peaceful village walks, clear mountain streams, and warm family-run homestays.',
+    highlights: [
+      'Rangeet Valley & Riverside Walks',
+      'Quiet Village Homestays & Local Meals',
+      'Scenic Offbeat Drive from Darjeeling',
+      'Unhurried Mountain Morning Views',
+    ],
+    inclusions: ['Homestay Accommodation', 'All Daily Meals', 'Private Cab Transfers', 'Local Village Guide'],
+    bestSeason: 'Oct – May',
+    style: 'Homestay',
+  },
+  {
     id: 'sukhiapokhri-gateway',
     title: 'Sukhiapokhri & Jorpokhri Highlands',
     subtitle: 'Misty pine ridges, cloud-sea balconies & Sandakphu base',
@@ -176,7 +198,7 @@ export const TRAVEL_PACKAGES: TravelPackage[] = [
     location: 'Sukhiapokhri, Darjeeling Hills',
     badge: 'Above The Clouds',
     heroImage: '/images/places/sukhiapokhri/01.jpeg',
-    gallery: makeGalleryList('sukhiapokhri', 11),
+    gallery: makeGalleryList('sukhiapokhri', 6),
     description:
       'Base yourself in misty Sukhiapokhri—gateway to Jorpokhri, Mirik, and Sandakphu. Wake up to drifting clouds and warm pine-finished mountain rooms.',
     highlights: [
@@ -482,10 +504,18 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     'Peaceful foothill village stays and forest trails on the way to Sandakphu.'
   ),
   ...buildPlacePhotos(
+    'Bijanbari',
+    'Bijanbari, Darjeeling Offbeat',
+    'bijanbari',
+    5,
+    'Homestays',
+    'Quiet river valley cottages and serene village stays in Bijanbari.'
+  ),
+  ...buildPlacePhotos(
     'Sukhiapokhri',
     'Sukhiapokhri, Darjeeling Hills',
     'sukhiapokhri',
-    11,
+    6,
     'Mountains',
     'Misty pine ridges, cloud-sea balconies, and mountain stays in Sukhiapokhri.'
   ),
