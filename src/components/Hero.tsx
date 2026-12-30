@@ -49,32 +49,24 @@ export function Hero({ onSearch }: HeroProps) {
             alt="Kanchenjunga snow peaks above Darjeeling hills"
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0D1B14]/55 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-[#0D1B14]/65 via-[#0D1B14]/20 to-transparent" />
         </div>
 
         <div className="relative mx-auto w-full max-w-7xl px-4 pb-10 pt-24 sm:px-6 sm:pb-14 lg:px-8">
-          <div className="relative max-w-2xl">
-            <div
-              className="pointer-events-none absolute -inset-x-6 -inset-y-5 backdrop-blur-md"
-              style={{
-                maskImage: 'radial-gradient(ellipse at center, black 50%, transparent 85%)',
-                WebkitMaskImage: 'radial-gradient(ellipse at center, black 50%, transparent 85%)',
-              }}
-            />
-            <div className="relative">
-            <p className="inline-flex items-center rounded-full border border-amber-300/80 bg-white/15 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-amber-200 shadow-md backdrop-blur-md sm:text-xs">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center rounded-full border border-amber-300/60 bg-black/25 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-amber-200 shadow-sm backdrop-blur-sm sm:text-xs">
               Darjeeling · Kalimpong · Sandakphu · Dooars · Sikkim · Meghalaya
             </p>
 
-            <h1 className="mt-3 font-serif text-3xl font-semibold leading-[1.08] tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-3 font-serif text-3xl font-semibold leading-[1.08] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)] sm:text-5xl lg:text-6xl">
               Explore The{' '}
-              <span className="italic text-amber-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
+              <span className="italic text-amber-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
                 Unmapped
               </span>{' '}
               Himalayas.
             </h1>
 
-            <p className="mt-3 max-w-lg text-sm font-medium text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.7)] sm:text-base">
+            <p className="mt-3 inline-block max-w-lg rounded-xl border border-white/15 bg-black/20 px-3.5 py-2 text-sm font-medium text-white/95 backdrop-blur-sm sm:text-base">
               Verified village homestays, ridge treks &amp; soulful mountain journeys.
             </p>
 
@@ -86,7 +78,6 @@ export function Hero({ onSearch }: HeroProps) {
                 Explore Destinations
                 <ArrowRight className="h-4 w-4" />
               </a>
-            </div>
             </div>
           </div>
         </div>
