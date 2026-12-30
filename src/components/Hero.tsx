@@ -66,7 +66,7 @@ export function Hero({ onSearch }: HeroProps) {
               Himalayas.
             </h1>
 
-            <p className="mt-3 inline-block max-w-lg rounded-xl border border-white/15 bg-black/20 px-3.5 py-2 text-sm font-medium text-white/95 backdrop-blur-sm sm:text-base">
+            <p className="mt-3 max-w-lg text-sm font-medium text-white/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)] sm:text-base">
               Verified village homestays, ridge treks &amp; soulful mountain journeys.
             </p>
 
