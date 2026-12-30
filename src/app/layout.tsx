@@ -29,6 +29,10 @@ export const metadata: Metadata = {
   icons: {
     icon: '/images/logo.png',
   },
+  other: {
+    'supported-color-schemes': 'light',
+    'darkreader-lock': 'true',
+  },
 };
 
 export default function RootLayout({

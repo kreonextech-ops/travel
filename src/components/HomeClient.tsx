@@ -82,6 +82,8 @@ export function App() {
   const [formMonth, setFormMonth] = useState('October – December');
   const [formNotes, setFormNotes] = useState('');
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formSending, setFormSending] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const destinationsRef = useRef<HTMLElement>(null);
   const inquiryRef = useRef<HTMLElement>(null);
@@ -136,9 +138,33 @@ export function App() {
     inquiryRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSubmitted(true);
+    setFormSending(true);
+    setFormError(null);
+    try {
+      const res = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formName,
+          phone: formPhone,
+          region: formRegion,
+          month: formMonth,
+          notes: formNotes,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setFormError(data.error || 'Could not send email.');
+      } else {
+        setFormSubmitted(true);
+      }
+    } catch {
+      setFormError('Network error while sending inquiry. Please try WhatsApp.');
+    } finally {
+      setFormSending(false);
+    }
   };
 
   const whatsappInquiryUrl = useMemo(() => {
@@ -727,12 +753,12 @@ export function App() {
                   <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-6 text-center">
                     <CheckCircle2 className="mx-auto h-10 w-10 text-orange-600" />
                     <h4 className="mt-3 font-serif text-2xl font-bold text-[#14231C]">
-                      Inquiry Ready!
+                      Inquiry Sent!
                     </h4>
                     <p className="mt-1 text-xs text-[#3F5347]">
-                      Thank you, {formName || 'Traveler'}. Click below to send this directly to{' '}
-                      {COMPANY_INFO.owner} on WhatsApp for instant confirmation, or expect a call
-                      at {formPhone}.
+                      Thank you, {formName || 'Traveler'}. Your inquiry has been emailed to our
+                      team, and we’ll call you at {formPhone}. You can also message{' '}
+                      {COMPANY_INFO.owner} on WhatsApp for instant confirmation.
                     </p>
                     <div className="mt-4 flex flex-wrap justify-center gap-3">
                       <a
@@ -831,12 +857,19 @@ export function App() {
                       />
                     </div>
 
+                    {formError && (
+                      <p className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-700">
+                        {formError}
+                      </p>
+                    )}
+
                     <button
                       type="submit"
-                      className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:from-amber-600 hover:to-orange-700"
+                      disabled={formSending}
+                      className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:from-amber-600 hover:to-orange-700 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       <Send className="h-4 w-4" />
-                      Send Homestay &amp; Trip Inquiry
+                      {formSending ? 'Sending Inquiry...' : 'Send Homestay & Trip Inquiry'}
                     </button>
                   </form>
                 )}

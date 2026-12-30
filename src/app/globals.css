@@ -6,8 +6,9 @@
 }
 
 @layer base {
-  :root {
+  :root, html, body {
     color-scheme: light only;
+    forced-color-adjust: none;
   }
 
   body {
