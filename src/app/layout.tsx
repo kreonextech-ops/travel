@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from 'next';
+import type { Metadata } from 'next';
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 
@@ -14,10 +14,6 @@ const jakarta = Plus_Jakarta_Sans({
   weight: ['400', '500', '600', '700'],
   variable: '--font-jakarta',
 });
-
-export const viewport: Viewport = {
-  colorScheme: 'light',
-};
 
 export const metadata: Metadata = {
   title: {
@@ -42,6 +38,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable} scroll-smooth`}>
+      <head>
+        <meta name="color-scheme" content="light only" />
+      </head>
       <body className="bg-[#FFFBF4] text-[#14231C] antialiased selection:bg-amber-200 selection:text-[#14231C]">
         {children}
       </body>

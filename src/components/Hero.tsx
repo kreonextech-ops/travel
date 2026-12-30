@@ -73,7 +73,7 @@ export function Hero({ onSearch }: HeroProps) {
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href="#destinations"
-                className="inline-flex items-center gap-2 rounded-full bg-[#EA580C] px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-xl shadow-orange-600/40 ring-2 ring-amber-300/80 transition hover:bg-[#DC2626] sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(135deg,#F59E0B,#EA580C)] px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-xl shadow-orange-600/40 ring-2 ring-amber-300/80 transition hover:brightness-110 sm:text-sm"
               >
                 Explore Destinations
                 <ArrowRight className="h-4 w-4" />
@@ -84,7 +84,7 @@ export function Hero({ onSearch }: HeroProps) {
       </section>
 
       {/* Trip Finder Bar Below Hero Section */}
-      <div className="border-b border-amber-200/70 bg-[#FFFBF4] py-5 sm:py-6">
+      <div className="border-b border-amber-200/70 bg-[#FFFBF4] bg-[linear-gradient(#FFFBF4,#FFFBF4)] py-5 sm:py-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <form
             onSubmit={handleSubmit}

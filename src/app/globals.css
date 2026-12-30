@@ -7,27 +7,29 @@
 
 @layer base {
   :root, html, body {
-    color-scheme: light only;
+    color-scheme: only light;
     forced-color-adjust: none;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root, html, body {
-      color-scheme: light !important;
-      background-color: #FFFBF4 !important;
-      color: #14231C !important;
-    }
   }
 
   body {
     font-family: var(--font-sans);
     background-color: #FFFBF4;
+    background-image: linear-gradient(#FFFBF4, #FFFBF4);
     color: #14231C;
     overflow-x: hidden;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-serif);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root, html, body {
+    color-scheme: only light !important;
+    background-color: #FFFBF4 !important;
+    background-image: linear-gradient(#FFFBF4, #FFFBF4) !important;
+    color: #14231C !important;
   }
 }
 
