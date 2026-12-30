@@ -42,18 +42,28 @@ const REGION_TABS: RegionKey[] = [
   'Darjeeling',
   'Kalimpong',
   'Sandakphu',
+  'Dooars',
   'Sikkim',
   'Meghalaya',
 ];
 
 const GALLERY_PLACE_TABS: PlaceKey[] = [
   'All Places',
-  'Sittong',
-  'Bijanbari',
-  'Darjeeling Retreat',
+  'Sandakphu',
   'Majua',
-  'Pabong Valley',
   'Sukhiapokhri',
+  'Sittong',
+  'Jogighat',
+  'Lamahatta',
+  'Risheerhat',
+  'Darjeeling (2 Min Mall Road)',
+  'Darjeeling (10 Min Mall Road)',
+  'Charkhol',
+  'Pabong Valley',
+  'Gangtok',
+  'Gorumara (Dooars)',
+  'Jaldapara',
+  'Majestic Meghalaya',
 ];
 
 export function App() {
@@ -208,7 +218,7 @@ export function App() {
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-amber-50/95 sm:text-base">
               Verified mountain homestays, wholesome home-cooked meals &amp; soulful offbeat
-              experiences across Darjeeling, Kalimpong, Sandakphu, Sikkim &amp; Meghalaya.
+              experiences across Darjeeling, Kalimpong, Sandakphu, Dooars, Sikkim &amp; Meghalaya.
             </p>
           </div>
 
@@ -299,7 +309,7 @@ export function App() {
                 No exact match for that filter combination
               </p>
               <p className="mt-2 text-sm text-[#3F5347]">
-                We can custom-craft any route across Darjeeling, Kalimpong, Sandakphu, Sikkim, or Meghalaya!
+                We can custom-craft any route across Darjeeling, Kalimpong, Sandakphu, Dooars, Sikkim, or Meghalaya!
               </p>
               <button
                 onClick={() => {
@@ -776,11 +786,11 @@ export function App() {
                           className="mt-1 w-full rounded-xl border border-amber-200 bg-white px-3.5 py-2.5 text-sm focus:border-orange-500 focus:outline-none"
                         >
                           <option>Darjeeling &amp; Sittong</option>
-                          <option>Sittong &amp; Chatakpur</option>
-                          <option>Sandakphu &amp; Phalut</option>
-                          <option>Kalimpong (Rishikhola / Sillery)</option>
-                          <option>Sikkim (Yuksom / Barong)</option>
-                          <option>Meghalaya Offbeat</option>
+                          <option>Sandakphu &amp; Majua</option>
+                          <option>Kalimpong (Charkhol / Pabong)</option>
+                          <option>Dooars (Gorumara / Jaldapara)</option>
+                          <option>Sikkim (Gangtok)</option>
+                          <option>Majestic Meghalaya</option>
                         </select>
                       </div>
                       <div>

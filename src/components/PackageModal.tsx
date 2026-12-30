@@ -39,7 +39,7 @@ export function PackageModal({ pkg, onClose }: PackageModalProps) {
   if (!pkg) return null;
 
   const whatsappText = encodeURIComponent(
-    `Hi Destination Packers! I'm interested in the "${pkg.title}" (${pkg.duration}) package. Please share availability and custom itinerary details.`
+    `Hi Destination Packers! I'm interested in the "${pkg.title}" package. Please share availability and custom itinerary details.`
   );
 
   return (
@@ -104,14 +104,6 @@ export function PackageModal({ pkg, onClose }: PackageModalProps) {
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1.5 text-amber-900">
               <MapPin className="h-3.5 w-3.5 text-orange-600" />
               {pkg.location}
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1.5 text-amber-900">
-              <Mountain className="h-3.5 w-3.5 text-orange-600" />
-              {pkg.altitude}
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1.5 text-amber-900">
-              <Clock className="h-3.5 w-3.5 text-orange-600" />
-              {pkg.duration}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1.5 text-amber-900">
               <Calendar className="h-3.5 w-3.5 text-orange-600" />

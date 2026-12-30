@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: DestinationPageProps): Promis
   if (!pkg) return { title: 'Destination Not Found' };
 
   return {
-    title: `${pkg.title} (${pkg.duration})`,
+    title: pkg.title,
     description: pkg.description,
   };
 }
@@ -42,7 +42,7 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
   }
 
   const whatsappText = encodeURIComponent(
-    `Hi Destination Packers! I'm interested in the "${pkg.title}" (${pkg.duration}) package. Please share availability and custom itinerary details.`
+    `Hi Destination Packers! I'm interested in the "${pkg.title}" package. Please share availability and custom itinerary details.`
   );
 
   return (
@@ -103,14 +103,6 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
               <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3.5 py-1.5 text-amber-900">
                 <MapPin className="h-3.5 w-3.5 text-orange-600" />
                 {pkg.location}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3.5 py-1.5 text-amber-900">
-                <Mountain className="h-3.5 w-3.5 text-orange-600" />
-                {pkg.altitude}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3.5 py-1.5 text-amber-900">
-                <Clock className="h-3.5 w-3.5 text-orange-600" />
-                {pkg.duration}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3.5 py-1.5 text-amber-900">
                 <Calendar className="h-3.5 w-3.5 text-orange-600" />

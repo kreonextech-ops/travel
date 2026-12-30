@@ -13,6 +13,7 @@ const REGIONS: RegionKey[] = [
   'Darjeeling',
   'Kalimpong',
   'Sandakphu',
+  'Dooars',
   'Sikkim',
   'Meghalaya',
 ];
@@ -45,13 +46,21 @@ export function Hero({ onSearch }: HeroProps) {
             alt="Kanchenjunga snow peaks above Darjeeling hills"
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0D1B14]/85 via-[#0F2018]/25 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0D1B14]/75 via-[#0F2018]/20 to-transparent" />
         </div>
 
         <div className="relative mx-auto w-full max-w-7xl px-4 pb-10 pt-24 sm:px-6 sm:pb-14 lg:px-8">
-          <div className="max-w-2xl">
+          <div className="relative max-w-2xl">
+            <div
+              className="pointer-events-none absolute -inset-x-6 -inset-y-5 bg-[#0D1B14]/50 backdrop-blur-md"
+              style={{
+                maskImage: 'radial-gradient(ellipse at center, black 45%, transparent 82%)',
+                WebkitMaskImage: 'radial-gradient(ellipse at center, black 45%, transparent 82%)',
+              }}
+            />
+            <div className="relative">
             <p className="inline-flex items-center rounded-full border border-amber-300/60 bg-amber-400/20 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-yellow-200 shadow-lg shadow-amber-500/20 backdrop-blur-sm sm:text-xs">
-              Darjeeling · Kalimpong · Sandakphu · Sikkim · Meghalaya
+              Darjeeling · Kalimpong · Sandakphu · Dooars · Sikkim · Meghalaya
             </p>
 
             <h1 className="mt-3 font-serif text-3xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
@@ -74,6 +83,7 @@ export function Hero({ onSearch }: HeroProps) {
                 Explore Destinations
                 <ArrowRight className="h-4 w-4" />
               </a>
+            </div>
             </div>
           </div>
         </div>
