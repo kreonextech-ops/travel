@@ -42,9 +42,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable} scroll-smooth`}>
-      <head>
-        <meta name="color-scheme" content="light only" />
-      </head>
       <body className="bg-[#FFFBF4] text-[#14231C] antialiased selection:bg-amber-200 selection:text-[#14231C]">
         {children}
       </body>

@@ -11,6 +11,14 @@
     forced-color-adjust: none;
   }
 
+  @media (prefers-color-scheme: dark) {
+    :root, html, body {
+      color-scheme: light !important;
+      background-color: #FFFBF4 !important;
+      color: #14231C !important;
+    }
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: #FFFBF4;
