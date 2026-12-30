@@ -30,6 +30,26 @@ export async function generateMetadata({ params }: DestinationPageProps): Promis
   return {
     title: pkg.title,
     description: pkg.description,
+    alternates: {
+      canonical: `/destinations/${pkg.id}`,
+    },
+    openGraph: {
+      title: `${pkg.title} | Destination Packers`,
+      description: pkg.description,
+      type: 'article',
+      images: [
+        {
+          url: pkg.heroImage,
+          alt: pkg.title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${pkg.title} | Destination Packers`,
+      description: pkg.description,
+      images: [pkg.heroImage],
+    },
   };
 }
 

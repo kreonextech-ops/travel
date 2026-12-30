@@ -9,6 +9,7 @@ import {
   Clock,
   Compass,
   Expand,
+  ExternalLink,
   HeartHandshake,
   Home,
   Mail,
@@ -16,11 +17,14 @@ import {
   MessageCircle,
   Mountain,
   Phone,
+  Play,
   Send,
   ShieldCheck,
   Sparkles,
   Star,
+  ThumbsUp,
   Truck,
+  X,
 } from 'lucide-react';
 import {
   COMPANY_INFO,
@@ -31,6 +35,7 @@ import {
   TRAVEL_FORMS,
   TRAVEL_PACKAGES,
   TravelPackage,
+  VIDEO_REVIEWS,
 } from '../data/travelData';
 import { Navbar } from './Navbar';
 import { Hero, HeroStyleOption } from './Hero';
@@ -74,6 +79,17 @@ export function App() {
 
   const [galleryPlace, setGalleryPlace] = useState<PlaceKey>('All Places');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [feedbackModalOpen, setFeedbackModalOpen] = useState(false);
+  const [memoryModalOpen, setMemoryModalOpen] = useState(false);
+
+  // Share Your Memories Form State
+  const [memoryName, setMemoryName] = useState('');
+  const [memoryTrip, setMemoryTrip] = useState('');
+  const [memoryRating, setMemoryRating] = useState(5);
+  const [memoryExperience, setMemoryExperience] = useState('');
+  const [memorySending, setMemorySending] = useState(false);
+  const [memorySubmitted, setMemorySubmitted] = useState(false);
+  const [memoryError, setMemoryError] = useState<string | null>(null);
 
   // Custom Inquiry Form State
   const [formName, setFormName] = useState('');
@@ -167,6 +183,34 @@ export function App() {
     }
   };
 
+  const handleMemorySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setMemorySending(true);
+    setMemoryError(null);
+    try {
+      const res = await fetch('/api/memory', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: memoryName,
+          trip: memoryTrip,
+          rating: memoryRating,
+          experience: memoryExperience,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMemoryError(data.error || 'Could not submit your memory.');
+      } else {
+        setMemorySubmitted(true);
+      }
+    } catch {
+      setMemoryError('Network error while submitting. Please try again.');
+    } finally {
+      setMemorySending(false);
+    }
+  };
+
   const whatsappInquiryUrl = useMemo(() => {
     const msg = `Hi Destination Packers! My name is ${formName || 'a traveler'} (${
       formPhone || 'callback requested'
@@ -227,6 +271,108 @@ export function App() {
               </div>
             </button>
           ))}
+        </div>
+      </section>
+
+      {/* REAL GUEST REVIEWS (INFINITE MARQUEE) + FACEBOOK VIDEO STORIES (ABOVE ₹999 BANNER) */}
+      <section id="stories" className="border-t border-amber-200/70 bg-[#FEF6E6] py-12 sm:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-orange-600">
+                Voices From The Trail
+              </span>
+              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#14231C] sm:text-4xl">
+                Himalayan Memories Written In Light
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                onClick={() => {
+                  setMemorySubmitted(false);
+                  setMemoryError(null);
+                  setMemoryModalOpen(true);
+                }}
+                className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-orange-500/25 transition hover:from-amber-600 hover:to-orange-700"
+              >
+                <Star className="h-3.5 w-3.5 fill-white text-white" />
+                Share Your Memories
+              </button>
+              <button
+                onClick={() => setFeedbackModalOpen(true)}
+                className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-[#14231C] px-5 py-2.5 text-xs font-bold text-amber-300 shadow transition hover:bg-[#1E352B]"
+              >
+                Read All {TESTIMONIALS.length} Reviews &amp; Videos
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Infinite Marquee Reviews */}
+        <div className="marquee-wrapper relative mt-7 overflow-hidden">
+          <div className="animate-marquee gap-5 px-4">
+            {[...TESTIMONIALS, ...TESTIMONIALS].map((t, idx) => (
+              <div
+                key={`${t.author}-${idx}`}
+                className="flex w-80 shrink-0 flex-col justify-between rounded-3xl border border-amber-200/80 bg-white p-6 shadow-sm sm:w-96"
+              >
+                <p className="font-serif text-lg italic leading-relaxed text-[#14231C]">
+                  “{t.quote}”
+                </p>
+                <div className="mt-5 border-t border-amber-100 pt-3.5">
+                  <p className="text-sm font-bold text-[#14231C]">{t.author}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Facebook Video & Story Links */}
+        <div className="mx-auto mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-4 flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-700">
+              <ThumbsUp className="h-3.5 w-3.5" />
+              Guest Video &amp; Facebook Stories
+            </span>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {VIDEO_REVIEWS.map((vid) => (
+              <a
+                key={vid.id}
+                href={vid.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pop-card group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-amber-200/80 bg-white p-3 shadow-sm"
+              >
+                <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-[#102019]">
+                  <img
+                    src={vid.thumbnail}
+                    alt={vid.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-108"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/35 transition group-hover:bg-black/20">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-orange-600 text-white shadow-lg transition-transform group-hover:scale-110">
+                      <Play className="ml-0.5 h-4 w-4 fill-current" />
+                    </span>
+                  </div>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-orange-600">
+                    {vid.trip}
+                  </p>
+                  <h3 className="mt-0.5 line-clamp-2 font-serif text-base font-bold leading-snug text-[#14231C] group-hover:text-orange-600">
+                    {vid.title}
+                  </h3>
+                  <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-[#3F5347]">
+                    Watch on Facebook
+                    <ExternalLink className="h-3 w-3 text-orange-600" />
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -595,8 +741,8 @@ export function App() {
         </div>
       </section>
 
-      {/* 5. WHY DESTINATION PACKERS + TRAVELLER STORIES */}
-      <section id="stories" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      {/* 5. WHY DESTINATION PACKERS */}
+      <section id="why-us" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="text-center">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-orange-600">
             The Destination Packers Distinction
@@ -640,51 +786,6 @@ export function App() {
               <p className="mt-2 text-xs leading-relaxed text-[#3F5347]">{item.desc}</p>
             </div>
           ))}
-        </div>
-
-        {/* Testimonials */}
-        <div className="mt-16">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-orange-600">
-                Voices From The Trail
-              </span>
-              <h3 className="mt-1 font-serif text-3xl font-semibold text-[#14231C]">
-                Himalayan Memories Written In Light
-              </h3>
-            </div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-4 py-1.5 text-xs font-bold text-[#14231C]">
-              <Award className="h-4 w-4 text-orange-600" />
-              4.9 / 5.0 Verified Traveller Rating
-            </div>
-          </div>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {TESTIMONIALS.map((t) => (
-              <div
-                key={t.author}
-                className="flex flex-col justify-between rounded-3xl border border-amber-200/80 bg-white p-6 shadow-sm"
-              >
-                <div>
-                  <div className="flex gap-1">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
-                    ))}
-                  </div>
-                  <p className="mt-4 font-serif text-lg italic leading-relaxed text-[#14231C]">
-                    “{t.quote}”
-                  </p>
-                </div>
-                <div className="mt-6 flex items-center justify-between border-t border-amber-100 pt-4">
-                  <div>
-                    <p className="text-sm font-bold text-[#14231C]">{t.author}</p>
-                    <p className="text-xs text-[#556B5E]">{t.trip}</p>
-                  </div>
-                  <span className="text-[11px] font-semibold text-orange-600">{t.date}</span>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -1011,6 +1112,233 @@ export function App() {
         onClose={() => setLightboxIndex(null)}
         onNavigate={(idx) => setLightboxIndex(idx)}
       />
+
+      {/* Guest Feedback & Video Reviews Popup Modal */}
+      {feedbackModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm animate-fade-in"
+          onClick={() => setFeedbackModalOpen(false)}
+        >
+          <div
+            className="animate-modal-pop relative max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-amber-200 bg-[#FFFBF4] p-6 text-[#14231C] shadow-2xl sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setFeedbackModalOpen(false)}
+              aria-label="Close feedback popup"
+              className="absolute right-4 top-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-amber-200 bg-white text-[#14231C] transition hover:bg-orange-600 hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-700">
+              <ThumbsUp className="h-3.5 w-3.5" />
+              100% Recommend · Facebook Reviews
+            </span>
+            <h3 className="mt-2 font-serif text-2xl font-bold text-[#14231C] sm:text-3xl">
+              Verified Guest Feedback &amp; Videos
+            </h3>
+
+            {/* Video Links */}
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              {VIDEO_REVIEWS.map((vid) => (
+                <a
+                  key={vid.id}
+                  href={vid.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-sm transition hover:border-orange-400"
+                >
+                  <div className="relative h-28 overflow-hidden bg-[#102019]">
+                    <img
+                      src={vid.thumbnail}
+                      alt={vid.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/35">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-600 text-white shadow-lg">
+                        <Play className="ml-0.5 h-4 w-4 fill-current" />
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-3">
+                    <p className="line-clamp-2 text-xs font-bold text-[#14231C] group-hover:text-orange-600">
+                      {vid.title}
+                    </p>
+                    <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-orange-600">
+                      Watch Video
+                      <ExternalLink className="h-3 w-3" />
+                    </p>
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            {/* 5 Written Reviews */}
+            <div className="mt-6 space-y-3">
+              {TESTIMONIALS.map((t) => (
+                <div
+                  key={t.author}
+                  className="rounded-2xl border border-amber-200/80 bg-white p-4 shadow-sm"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-orange-700">
+                      {t.author.charAt(0)}
+                    </span>
+                    <p className="text-sm font-bold text-[#14231C]">{t.author}</p>
+                  </div>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#2A3F34]">“{t.quote}”</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Share Your Memories Modal */}
+      {memoryModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm animate-fade-in"
+          onClick={() => setMemoryModalOpen(false)}
+        >
+          <div
+            className="animate-modal-pop relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-amber-200 bg-[#FFFBF4] p-6 text-[#14231C] shadow-2xl sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setMemoryModalOpen(false)}
+              aria-label="Close share memories modal"
+              className="absolute right-4 top-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-amber-200 bg-white text-[#14231C] transition hover:bg-orange-600 hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-700">
+              <Star className="h-3.5 w-3.5 fill-orange-600 text-orange-600" />
+              Guestbook &amp; Stories
+            </span>
+            <h3 className="mt-2 font-serif text-2xl font-bold text-[#14231C] sm:text-3xl">
+              Share Your Memories
+            </h3>
+            <p className="mt-1 text-xs text-[#556B5E]">
+              Tell us about your trip with Destination Packers and rate your experience.
+            </p>
+
+            {memorySubmitted ? (
+              <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-6 text-center">
+                <CheckCircle2 className="mx-auto h-10 w-10 text-orange-600" />
+                <h4 className="mt-3 font-serif text-2xl font-bold text-[#14231C]">
+                  Thank You for Sharing!
+                </h4>
+                <p className="mt-1 text-xs text-[#3F5347]">
+                  Your {memoryRating}-star experience has been sent to our team. We truly
+                  appreciate your memories with Destination Packers!
+                </p>
+                <button
+                  onClick={() => {
+                    setMemoryName('');
+                    setMemoryTrip('');
+                    setMemoryRating(5);
+                    setMemoryExperience('');
+                    setMemorySubmitted(false);
+                    setMemoryModalOpen(false);
+                  }}
+                  className="mt-4 cursor-pointer rounded-full bg-[#14231C] px-6 py-2.5 text-xs font-bold text-amber-300"
+                >
+                  Done
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleMemorySubmit} className="mt-5 space-y-4">
+                <div>
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-orange-700">
+                    Your Rating
+                  </label>
+                  <div className="mt-1.5 flex items-center gap-2">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button
+                        key={star}
+                        type="button"
+                        onClick={() => setMemoryRating(star)}
+                        aria-label={`Rate ${star} star${star > 1 ? 's' : ''}`}
+                        className="cursor-pointer rounded-lg p-1 transition-transform hover:scale-110"
+                      >
+                        <Star
+                          className={`h-7 w-7 ${
+                            star <= memoryRating
+                              ? 'fill-amber-400 text-amber-500'
+                              : 'text-stone-300'
+                          }`}
+                        />
+                      </button>
+                    ))}
+                    <span className="ml-2 text-xs font-bold text-[#14231C]">
+                      {memoryRating} / 5
+                    </span>
+                  </div>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-orange-700">
+                      Your Name
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={memoryName}
+                      onChange={(e) => setMemoryName(e.target.value)}
+                      placeholder="e.g. Riya Chatterjee"
+                      className="mt-1 w-full rounded-xl border border-amber-200 bg-white px-3.5 py-2.5 text-sm focus:border-orange-500 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-bold uppercase tracking-wider text-orange-700">
+                      Place Visited (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={memoryTrip}
+                      onChange={(e) => setMemoryTrip(e.target.value)}
+                      placeholder="e.g. Sittong, Sandakphu"
+                      className="mt-1 w-full rounded-xl border border-amber-200 bg-white px-3.5 py-2.5 text-sm focus:border-orange-500 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-orange-700">
+                    Your Experience &amp; Memories
+                  </label>
+                  <textarea
+                    required
+                    rows={4}
+                    value={memoryExperience}
+                    onChange={(e) => setMemoryExperience(e.target.value)}
+                    placeholder="Share how your stay, food, cab, and mountain journey went..."
+                    className="mt-1 w-full rounded-xl border border-amber-200 bg-white px-3.5 py-2.5 text-sm focus:border-orange-500 focus:outline-none"
+                  />
+                </div>
+
+                {memoryError && (
+                  <p className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-700">
+                    {memoryError}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={memorySending}
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:from-amber-600 hover:to-orange-700 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <Send className="h-4 w-4" />
+                  {memorySending ? 'Sending Memory...' : 'Submit Your Memory'}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

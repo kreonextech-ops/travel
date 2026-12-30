@@ -624,26 +624,93 @@ export const TRANSIT_ROUTES = [
   { from: 'Siliguri Basecamp', to: 'Gorumara & Jaldapara (Dooars)', via: 'Via Sevoke Coronation Bridge', time: '~2.0 – 3.5 Hours' },
 ];
 
+export interface VideoReview {
+  id: string;
+  title: string;
+  trip: string;
+  thumbnail: string;
+  facebookUrl: string;
+}
+
+export const VIDEO_REVIEWS: VideoReview[] = [
+  {
+    id: 'vid-01',
+    title: 'Guest Feedback Video — Himalayan Tour',
+    trip: 'Facebook Video Story',
+    thumbnail: '/images/places/pabong-valley/01.jpeg',
+    facebookUrl: 'https://www.facebook.com/share/v/1HuT7817kr/',
+  },
+  {
+    id: 'vid-02',
+    title: 'Traveller Moments & Memories',
+    trip: 'Facebook Story Post',
+    thumbnail: '/images/places/sittong/01.jpeg',
+    facebookUrl: 'https://www.facebook.com/share/p/1FXVYzwfQ9/',
+  },
+  {
+    id: 'vid-03',
+    title: 'Offbeat Journey Highlights',
+    trip: 'Facebook Story Post',
+    thumbnail: '/images/places/charkhol/01.jpeg',
+    facebookUrl: 'https://www.facebook.com/share/p/1FnL5KXZRH/',
+  },
+  {
+    id: 'vid-04',
+    title: 'Happy Guests from Kalimpong',
+    trip: 'Facebook Video Story',
+    thumbnail: '/images/places/sandakphu/01.jpeg',
+    facebookUrl: 'https://www.facebook.com/share/v/1WZxWuf64v/',
+  },
+  {
+    id: 'vid-05',
+    title: 'Sittong Group Tour Guest Feedback',
+    trip: 'Facebook Video Story',
+    thumbnail: '/images/places/lamahatta/01.jpeg',
+    facebookUrl: 'https://www.facebook.com/share/v/1JcrPf6hhZ/',
+  },
+  {
+    id: 'vid-06',
+    title: '6N / 7D Dooars, Kalimpong & Darjeeling',
+    trip: 'Facebook Video Story',
+    thumbnail: '/images/places/gorumara/01.jpeg',
+    facebookUrl: 'https://www.facebook.com/share/v/1CjyeFwxY6/',
+  },
+];
+
 export const TESTIMONIALS = [
   {
     quote:
-      'The dawn over Sandakphu changed how I look at mountains. Sujoy’s team in Siliguri organized our Singalila permits and Land Rover ride seamlessly.',
-    author: 'Sourav Sengupta',
-    trip: 'Kolkata · Sandakphu Ridge Trail',
-    date: 'Oct 2025',
+      'Destination Packers is really good, homely behaviour with good food and good accommodation, thanks to the owner of Destination Packers, see you soon again.',
+    author: 'Chettri Avinan',
+    trip: 'Verified Facebook Recommendation',
+    date: '28 Nov 2025',
   },
   {
     quote:
-      'No overcrowded Mall Road noise. Sittong, Jogighat, and Charkhol felt like stepping into a quiet mountain fairytale with fresh orange juice and wood-fire hospitality.',
-    author: 'Ananya Mukherjee',
-    trip: 'Bengaluru · Sittong & Charkhol',
-    date: 'Nov 2025',
+      'Destination Packers made my vacation unforgettable! Everything was taken care of, from accommodations to food. The staff went above and beyond to ensure that I had a comfortable stay. Highly recommended!',
+    author: 'Sayanika Bose',
+    trip: 'Verified Facebook Recommendation',
+    date: '20 Apr 2023',
   },
   {
     quote:
-      'Transparent local pricing with direct Bolero cab coordination right from NJP station. Every stay from Pabong Valley to Gorumara was spotless and full of warmth.',
-    author: 'Debashis Roy',
-    trip: 'Guwahati · Kalimpong & Dooars Circuit',
-    date: 'Dec 2025',
+      'We are enjoying a lot, arrangements, food and lodging quality was too good, and also the behavior was too good, please go with Destination Packers and create lots of memories ❤️',
+    author: 'Sidharth Dutta Chowdhury',
+    trip: 'Verified Facebook Recommendation',
+    date: '20 Apr 2023',
+  },
+  {
+    quote:
+      'Thank you.....for making our trips so amazing brother.',
+    author: 'Bonhideep Roy',
+    trip: 'Verified Facebook Recommendation',
+    date: '20 Apr 2023',
+  },
+  {
+    quote:
+      'Beautiful hospitality, beautiful arrangements, warm behaviour 😍 let’s make a trip with Destination Packers 🌸',
+    author: 'Barnali Das',
+    trip: 'Verified Facebook Recommendation',
+    date: '20 Apr 2022',
   },
 ];
