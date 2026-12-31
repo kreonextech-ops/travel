@@ -630,29 +630,32 @@ export interface VideoReview {
   trip: string;
   thumbnail: string;
   facebookUrl: string;
+  isPost?: boolean;
 }
 
 export const VIDEO_REVIEWS: VideoReview[] = [
   {
     id: 'vid-01',
-    title: 'Guest Feedback Video — Himalayan Tour',
-    trip: 'Facebook Video Story',
-    thumbnail: '/images/places/gorumara/01.jpeg',
+    title: 'Sukhiapokhri Client Feedback',
+    trip: 'Facebook Video Review · Sukhiapokhri',
+    thumbnail: '/images/places/sukhiapokhri/01.jpeg',
     facebookUrl: 'https://www.facebook.com/share/v/1HuT7817kr/',
   },
   {
     id: 'vid-02',
-    title: 'Traveller Moments & Memories',
-    trip: 'Facebook Story Post',
-    thumbnail: '/images/places/lamahatta/01.jpeg',
+    title: 'Silk Route & Gangtok Tour Review',
+    trip: 'Facebook Client Review Post',
+    thumbnail: '/images/places/gangtok/01.jpeg',
     facebookUrl: 'https://www.facebook.com/share/p/1FXVYzwfQ9/',
+    isPost: true,
   },
   {
     id: 'vid-03',
-    title: 'Offbeat Journey Highlights',
-    trip: 'Facebook Story Post',
-    thumbnail: '/images/places/sandakphu/01.jpeg',
+    title: '5-Day Sikkim Trip Client Review',
+    trip: 'Facebook Client Review Post',
+    thumbnail: '/images/places/gangtok/02.jpeg',
     facebookUrl: 'https://www.facebook.com/share/p/1FnL5KXZRH/',
+    isPost: true,
   },
   {
     id: 'vid-04',

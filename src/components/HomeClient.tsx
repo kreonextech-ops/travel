@@ -333,7 +333,7 @@ export function App() {
           <div className="mb-4 flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-700">
               <ThumbsUp className="h-3.5 w-3.5" />
-              Guest Video &amp; Facebook Stories
+              Facebook Video &amp; Client Review Stories
             </span>
           </div>
 
@@ -354,7 +354,11 @@ export function App() {
                   />
                   <div className="absolute inset-0 flex items-center justify-center bg-black/35 transition group-hover:bg-black/20">
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-orange-600 text-white shadow-lg transition-transform group-hover:scale-110">
-                      <Play className="ml-0.5 h-4 w-4 fill-current" />
+                      {vid.isPost ? (
+                        <ThumbsUp className="h-4 w-4" />
+                      ) : (
+                        <Play className="ml-0.5 h-4 w-4 fill-current" />
+                      )}
                     </span>
                   </div>
                 </div>
@@ -366,7 +370,7 @@ export function App() {
                     {vid.title}
                   </h3>
                   <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-[#3F5347]">
-                    Watch on Facebook
+                    {vid.isPost ? 'Read Review on Facebook' : 'Watch on Facebook'}
                     <ExternalLink className="h-3 w-3 text-orange-600" />
                   </p>
                 </div>
@@ -1157,7 +1161,11 @@ export function App() {
                     />
                     <div className="absolute inset-0 flex items-center justify-center bg-black/35">
                       <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-600 text-white shadow-lg">
-                        <Play className="ml-0.5 h-4 w-4 fill-current" />
+                        {vid.isPost ? (
+                          <ThumbsUp className="h-4 w-4" />
+                        ) : (
+                          <Play className="ml-0.5 h-4 w-4 fill-current" />
+                        )}
                       </span>
                     </div>
                   </div>
@@ -1166,7 +1174,7 @@ export function App() {
                       {vid.title}
                     </p>
                     <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-orange-600">
-                      Watch Video
+                      {vid.isPost ? 'Read Review' : 'Watch Video'}
                       <ExternalLink className="h-3 w-3" />
                     </p>
                   </div>
